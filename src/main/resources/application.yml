@@ -1,0 +1,10 @@
+spring:
+  application:
+  name: pagamentos-api
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+server:
+  port: 8081
+
