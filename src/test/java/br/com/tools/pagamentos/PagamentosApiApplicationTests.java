@@ -1,4 +1,4 @@
-package br.com.tools.pagamentosapi;
+package br.com.tools.pagamentos;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
