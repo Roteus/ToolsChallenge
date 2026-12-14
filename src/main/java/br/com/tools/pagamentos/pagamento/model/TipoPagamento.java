@@ -1,6 +1,6 @@
 package br.com.tools.pagamentos.pagamento.model;
 
-import br.com.tools.pagamentos.common.exception.FormaPagamentoInvalidaException;
+import br.com.tools.pagamentos.pagamento.exception.FormaPagamentoInvalidaException;
 
 import java.util.Arrays;
 
@@ -11,12 +11,12 @@ public enum TipoPagamento {
     PARCELADO_EMISSOR("PARCELADO EMISSOR", 2, Integer.MAX_VALUE);
 
     private final String descricao;
-    private final int minparcelas;
+    private final int minParcelas;
     private final int maxParcelas;
 
-    TipoPagamento(String descricao, int minparcelas, int maxParcelas) {
+    TipoPagamento(String descricao, int minParcelas, int maxParcelas) {
         this.descricao = descricao;
-        this.minparcelas = minparcelas;
+        this.minParcelas = minParcelas;
         this.maxParcelas = maxParcelas;
     }
 
@@ -24,12 +24,14 @@ public enum TipoPagamento {
         return descricao;
     }
 
-    public boolean isParcelasValidas(int parcelas){
-        return parcelas >= this.minparcelas && parcelas <= this.maxParcelas;
+    public boolean isParcelasValidas(int parcelas) {
+        return parcelas >= minParcelas && parcelas <= maxParcelas;
     }
 
-    public static TipoPagamento fromDescricao(String descricao){
-        return Arrays.stream(values()).filter(tipo -> tipo.descricao.equals(descricao))
-                .findFirst().orElseThrow(() -> new FormaPagamentoInvalidaException("Tipo de Pagamento inválido: " + descricao));
+    public static TipoPagamento fromDescricao(String descricao) {
+        return Arrays.stream(values())
+                .filter(tipo -> tipo.descricao.equals(descricao))
+                .findFirst()
+                .orElseThrow(() -> new FormaPagamentoInvalidaException("Tipo de pagamento inválido: " + descricao));
     }
 }

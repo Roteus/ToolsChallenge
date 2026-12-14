@@ -1,0 +1,10 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: pagamentos
+      POSTGRES_USER: pagamentos
+      POSTGRES_PASSWORD: pagamentos
+    ports:
+      # 5433 para não conflitar com um Postgres local
+      - "5433:5432"

@@ -1,0 +1,5 @@
+# só para uso local: o console do H2 executa SQL arbitrário
+spring:
+  h2:
+    console:
+      enabled: true

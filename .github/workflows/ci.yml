@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [master]
+  pull_request:
 
 jobs:
   build:
@@ -15,3 +16,8 @@ jobs:
           java-version: '21'
           cache: maven
       - run: ./mvnw -B verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: relatorio-cobertura
+          path: target/site/jacoco/

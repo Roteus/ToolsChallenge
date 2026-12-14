@@ -1,0 +1,53 @@
+@baseUrl = http://localhost:8081
+
+### Pagamento (AUTORIZADO)
+POST {{baseUrl}}/pagamentos
+Content-Type: application/json
+
+{
+  "transacao": {
+    "cartao": "4444********1234",
+    "id": "100023568900001",
+    "descricao": {
+      "valor": "500.50",
+      "dataHora": "01/05/2021 18:30:00",
+      "estabelecimento": "PetShop Mundo cão"
+    },
+    "formaPagamento": {
+      "tipo": "AVISTA",
+      "parcelas": "1"
+    }
+  }
+}
+
+### Pagamento parcelado acima do limite do autorizador simulado (NEGADO)
+POST {{baseUrl}}/pagamentos
+Content-Type: application/json
+
+{
+  "transacao": {
+    "cartao": "4444555566661234",
+    "id": "100023568900002",
+    "descricao": {
+      "valor": "15000.00",
+      "dataHora": "02/05/2021 10:00:00",
+      "estabelecimento": "Loja de Eletrônicos"
+    },
+    "formaPagamento": {
+      "tipo": "PARCELADO EMISSOR",
+      "parcelas": "10"
+    }
+  }
+}
+
+### Consulta todos
+GET {{baseUrl}}/pagamentos?pagina=0&tamanho=50
+
+### Consulta por id
+GET {{baseUrl}}/pagamentos/100023568900001
+
+### Estorno
+POST {{baseUrl}}/pagamentos/100023568900001/estorno
+
+### Consulta do estorno
+GET {{baseUrl}}/pagamentos/100023568900001/estorno
